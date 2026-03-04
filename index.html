@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ujjwal Panwar — Creator</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #080808;
+    --white: #f5f0eb;
+    --gold: #e8c547;
+    --orange: #ff6b35;
+    --dim: #1a1a1a;
+    --muted: #666;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ---- NOISE OVERLAY ---- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 2px;
+    width: fit-content;
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+
+  .tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--black);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.5); }
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 8vw, 120px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+
+  .hero-name span {
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero-sub {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 20px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    animation: fadeUp 0.6s ease 0.4s both;
+  }
+
+  .hero-cta {
+    margin-top: 48px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s ease 0.5s both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--orange);
+    transform: translateX(-101%);
+    transition: transform 0.3s ease;
+  }
+
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid #333;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ---- HERO RIGHT ---- */
+  .hero-right {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .avatar-ring {
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: conic-gradient(var(--gold) 0deg, var(--orange) 120deg, transparent 120deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: spin 8s linear infinite;
+    position: relative;
+    z-index: 2;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .avatar-inner {
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: spin 8s linear infinite reverse;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .glow-blob {
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(232,197,71,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: breathe 4s ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.15); }
+  }
+
+  /* ---- STATS ---- */
+  .stats-section {
+    background: var(--dim);
+    padding: 60px 80px;
+    border-top: 1px solid #1e1e1e;
+    border-bottom: 1px solid #1e1e1e;
+  }
+
+  .stats-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 40px;
+    text-align: center;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+
+  .stat-card {
+    background: var(--black);
+    padding: 40px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+
+  .stat-card:hover { transform: translateY(-4px); }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+  }
+
+  .stat-card:hover::before { transform: scaleX(1); }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-unit {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--orange);
+  }
+
+  .stat-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  .stat-platform {
+    font-size: 10px;
+    color: #444;
+    margin-top: 4px;
+    letter-spacing: 0.08em;
+  }
+
+  /* ---- COLLAB SECTION ---- */
+  .collab-section {
+    padding: 100px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 6vw, 80px);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 60px;
+  }
+
+  .collab-types {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-bottom: 60px;
+  }
+
+  .collab-card {
+    background: var(--dim);
+    padding: 40px 32px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .collab-card:hover {
+    border-color: var(--gold);
+    background: #111;
+    transform: translateY(-2px);
+  }
+
+  .collab-icon {
+    font-size: 32px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .collab-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: var(--white);
+  }
+
+  .collab-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .collab-arrow {
+    position: absolute;
+    bottom: 24px; right: 24px;
+    font-size: 20px;
+    color: var(--gold);
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: all 0.3s ease;
+  }
+
+  .collab-card:hover .collab-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* ---- CONTACT FORM ---- */
+  .contact-section {
+    background: var(--dim);
+    padding: 100px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-section::before {
+    content: 'COLLAB';
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 300px;
+    color: rgba(255,255,255,0.02);
+    top: -40px; right: -40px;
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-info h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 5vw, 72px);
+    line-height: 1;
+    margin-bottom: 24px;
+  }
+
+  .contact-info h2 em {
+    font-style: normal;
+    color: var(--gold);
+  }
+
+  .contact-info p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    padding: 16px 20px;
+    background: var(--black);
+    border: 1px solid #222;
+    transition: all 0.3s ease;
+    letter-spacing: 0.05em;
+  }
+
+  .contact-link:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateX(8px);
+  }
+
+  .contact-link .link-icon { font-size: 18px; }
+
+  /* ---- FORM ---- */
+  .collab-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .form-group label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: var(--black);
+    border: 1px solid #222;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    padding: 14px 16px;
+    outline: none;
+    transition: border-color 0.3s ease;
+    border-radius: 0;
+    -webkit-appearance: none;
+  }
+
+  .form-group select option { background: #111; }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .submit-btn {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+
+  .submit-btn:hover { background: var(--orange); }
+
+  .submit-btn:active { transform: scale(0.99); }
+
+  /* ---- SUCCESS ---- */
+  .success-msg {
+    display: none;
+    background: rgba(232,197,71,0.1);
+    border: 1px solid var(--gold);
+    padding: 20px;
+    text-align: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-top: 16px;
+  }
+
+  /* ---- NICHE TAGS ---- */
+  .niche-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .niche-tag {
+    background: #111;
+    border: 1px solid #222;
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    transition: all 0.3s ease;
+  }
+
+  .niche-tag:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    padding: 32px 80px;
+    border-top: 1px solid #1a1a1a;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 0.1em;
+  }
+
+  footer .logo span { color: var(--gold); }
+
+  footer p {
+    font-size: 12px;
+    color: #333;
+    font-family: 'Syne', sans-serif;
+    letter-spacing: 0.05em;
+  }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ---- MOBILE ---- */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 60px 24px; }
+    .stats-section { padding: 40px 24px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .collab-section { padding: 60px 24px; }
+    .collab-types { grid-template-columns: 1fr; }
+    .contact-section { padding: 60px 24px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; text-align: center; padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="tag">✦ Open for Collaborations</div>
+    <h1 class="hero-name">
+      UJJWAL<br>
+      <span>PANWAR</span>
+    </h1>
+    <p class="hero-sub">Content Creator &nbsp;·&nbsp; Digital Influencer &nbsp;·&nbsp; Brand Collaborator</p>
+    <div class="niche-tags">
+      <span class="niche-tag">Lifestyle</span>
+      <span class="niche-tag">Tech</span>
+      <span class="niche-tag">Motivation</span>
+      <span class="niche-tag">Fashion</span>
+      <span class="niche-tag">Travel</span>
+    </div>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+        <span>Collab With Me →</span>
+      </button>
+      <button class="btn-secondary" onclick="document.getElementById('stats').scrollIntoView({behavior:'smooth'})">
+        View Stats
+      </button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="glow-blob"></div>
+    <div class="avatar-ring">
+      <div class="avatar-inner">UP</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section" id="stats">
+  <p class="stats-label">— Real Numbers, Real Reach —</p>
+  <div class="stats-grid">
+    <div class="stat-card reveal">
+      <span class="stat-num">245<span class="stat-unit">K</span></span>
+      <p class="stat-label">Followers</p>
+      <p class="stat-platform">Instagram</p>
+    </div>
+    <div class="stat-card reveal">
+      <span class="stat-num">1.2<span class="stat-unit">M</span></span>
+      <p class="stat-label">Total Views</p>
+      <p class="stat-platform">Last 30 Days</p>
+    </div>
+    <div class="stat-card reveal">
+      <span class="stat-num">8.4<span class="stat-unit">%</span></span>
+      <p class="stat-label">Engagement Rate</p>
+      <p class="stat-platform">Avg. per post</p>
+    </div>
+    <div class="stat-card reveal">
+      <span class="stat-num">78<span class="stat-unit">K</span></span>
+      <p class="stat-label">Reach / Reel</p>
+      <p class="stat-platform">Average Organic</p>
+    </div>
+  </div>
+</section>
+
+<!-- COLLAB OPTIONS -->
+<section class="collab-section">
+  <p class="section-eyebrow reveal">What We Can Do Together</p>
+  <h2 class="section-title reveal">CHOOSE YOUR<br>COLLAB TYPE</h2>
+  <p class="section-desc reveal">Brand partnerships jo genuinely convert karein. Sirf authentic content, no fake promotions.</p>
+
+  <div class="collab-types">
+    <div class="collab-card reveal" onclick="selectCollab('Sponsored Post / Reel')">
+      <span class="collab-icon">🎬</span>
+      <h3 class="collab-title">Sponsored Post / Reel</h3>
+      <p class="collab-desc">Dedicated content featuring your brand, product placement ya storytelling ke saath.</p>
+      <span class="collab-arrow">→</span>
+    </div>
+    <div class="collab-card reveal" onclick="selectCollab('Brand Ambassador')">
+      <span class="collab-icon">🌟</span>
+      <h3 class="collab-title">Brand Ambassador</h3>
+      <p class="collab-desc">Long-term partnership for consistent brand representation across all platforms.</p>
+      <span class="collab-arrow">→</span>
+    </div>
+    <div class="collab-card reveal" onclick="selectCollab('Product Review / Unboxing')">
+      <span class="collab-icon">📦</span>
+      <h3 class="collab-title">Product Review</h3>
+      <p class="collab-desc">Honest, detailed product showcase that builds trust with my audience.</p>
+      <span class="collab-arrow">→</span>
+    </div>
+    <div class="collab-card reveal" onclick="selectCollab('Story / Highlight Campaign')">
+      <span class="collab-icon">📱</span>
+      <h3 class="collab-title">Story Campaign</h3>
+      <p class="collab-desc">High-converting Instagram stories with swipe-up links and real-time engagement.</p>
+      <span class="collab-arrow">→</span>
+    </div>
+    <div class="collab-card reveal" onclick="selectCollab('Event / Launch Coverage')">
+      <span class="collab-icon">🚀</span>
+      <h3 class="collab-title">Launch / Event</h3>
+      <p class="collab-desc">Cover your product launch, event ya opening with live coverage and content.</p>
+      <span class="collab-arrow">→</span>
+    </div>
+    <div class="collab-card reveal" onclick="selectCollab('Custom Collaboration')">
+      <span class="collab-icon">✨</span>
+      <h3 class="collab-title">Custom Collab</h3>
+      <p class="collab-desc">Kuch alag? Let's talk and create something unique jo aapki brand ko fit kare.</p>
+      <span class="collab-arrow">→</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <p class="section-eyebrow">Get in Touch</p>
+      <h2>LET'S<br>BUILD<br><em>TOGETHER</em></h2>
+      <p>Aapka brand mere audience ke saath connect karna chahta hai? Form fill karo ya directly reach out karo. 48 hours mein reply guaranteed.</p>
+
+      <div class="contact-links">
+        <a href="https://instagram.com/ujjwalpanwar" class="contact-link" target="_blank">
+          <span class="link-icon">📸</span>
+          <span>@ujjwalpanwar</span>
+          <span style="margin-left:auto;font-size:12px;color:#444">Instagram →</span>
+        </a>
+        <a href="/cdn-cgi/l/email-protection#6f0c0003030e0d2f1a0505180e031f0e01180e1d410c0002" class="contact-link">
+          <span class="link-icon">📧</span>
+          <span><span class="__cf_email__" data-cfemail="73101c1f1f12113306191904121f03121d0412015d101c1e">[email&#160;protected]</span></span>
+          <span style="margin-left:auto;font-size:12px;color:#444">Email →</span>
+        </a>
+        <a href="https://wa.me/91XXXXXXXXXX" class="contact-link" target="_blank">
+          <span class="link-icon">💬</span>
+          <span>WhatsApp Business</span>
+          <span style="margin-left:auto;font-size:12px;color:#444">Chat →</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <p class="section-eyebrow" style="margin-bottom:24px">Collab Request Form</p>
+      <div class="collab-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="name" placeholder="Aapka naam">
+          </div>
+          <div class="form-group">
+            <label>Brand / Company</label>
+            <input type="text" id="brand" placeholder="Brand ka naam">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="yourmail@domain.com">
+        </div>
+        <div class="form-group">
+          <label>Collab Type</label>
+          <select id="collabType">
+            <option value="">— Select karo —</option>
+            <option>Sponsored Post / Reel</option>
+            <option>Brand Ambassador</option>
+            <option>Product Review / Unboxing</option>
+            <option>Story / Highlight Campaign</option>
+            <option>Event / Launch Coverage</option>
+            <option>Custom Collaboration</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Budget Range</label>
+          <select id="budget">
+            <option value="">— Budget batao —</option>
+            <option>₹5,000 – ₹15,000</option>
+            <option>₹15,000 – ₹30,000</option>
+            <option>₹30,000 – ₹60,000</option>
+            <option>₹60,000+</option>
+            <option>Let's Discuss</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tell Me About Your Brand</label>
+          <textarea id="message" placeholder="Aapka brand kya karta hai, kya promote karna hai, koi specific requirements..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitForm()">
+          Send Collab Request ✦
+        </button>
+        <div class="success-msg" id="successMsg">
+          ✦ Request Received! I'll get back to you within 48 hours. 🙌
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">UJJWAL <span>PANWAR</span></div>
+  <p>© 2025 · All rights reserved · Creator Portfolio</p>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Select collab type from cards
+  function selectCollab(type) {
+    document.getElementById('collabType').value = type;
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => {
+      document.getElementById('collabType').style.borderColor = '#e8c547';
+      setTimeout(() => document.getElementById('collabType').style.borderColor = '', 1200);
+    }, 600);
+  }
+
+  // Form submit → WhatsApp
+  function submitForm() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const brand = document.getElementById('brand').value.trim();
+    const collab = document.getElementById('collabType').value;
+    const budget = document.getElementById('budget').value;
+    const message = document.getElementById('message').value.trim();
+
+    if (!name || !email || !collab) {
+      alert('Please fill in Name, Email, and Collab Type!');
+      return;
+    }
+
+    const waText =
+      `🤝 *New Collab Request!*\n\n` +
+      `👤 *Name:* ${name}\n` +
+      `🏢 *Brand:* ${brand || 'N/A'}\n` +
+      `📧 *Email:* ${email}\n` +
+      `🎬 *Collab Type:* ${collab}\n` +
+      `💰 *Budget:* ${budget || 'Not specified'}\n` +
+      `📝 *Message:* ${message || 'No message'}`;
+
+    const waURL = `https://wa.me/917895966427?text=${encodeURIComponent(waText)}`;
+
+    document.getElementById('successMsg').style.display = 'block';
+    document.querySelector('.submit-btn').textContent = '✓ Opening WhatsApp...';
+    document.querySelector('.submit-btn').style.background = '#2a2a2a';
+    document.querySelector('.submit-btn').style.color = '#e8c547';
+
+    setTimeout(() => window.open(waURL, '_blank'), 500);
+  }
+
+  // Counter animation
+  function animateCounter(el, target, suffix) {
+    let start = 0;
+    const isFloat = target % 1 !== 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      start += step;
+      if (start >= target) { start = target; clearInterval(timer); }
+      el.querySelector('.stat-num').childNodes[0].textContent = isFloat ? start.toFixed(1) : Math.floor(start);
+    }, 16);
+  }
+
+  const statsObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const cards = document.querySelectorAll('.stat-card');
+        const tar
